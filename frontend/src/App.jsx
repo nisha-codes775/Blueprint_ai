@@ -21,14 +21,14 @@ function App() {
       setLoading(true);
 
       const response = await axios.post(
-        "http://localhost:5000/generate-architecture",
+        "https://blueprint-ai-azwh.onrender.com/generate-architecture",
         { prompt }
       );
 
       setResult(response.data);
 
       const metricsResponse = await axios.get(
-        "http://localhost:5000/metrics"
+       "https://blueprint-ai-azwh.onrender.com/metrics"
       );
 
       setMetrics(metricsResponse.data);
