@@ -1,1 +1,215 @@
 @import "tailwindcss";
+
+/* ── Design tokens ── */
+@theme {
+  --color-ink: #0A0E14;
+  --color-surface: #0F141C;
+  --color-surface-2: #131A24;
+  --color-line: #1C2530;
+  --color-gold: #D4AF37;
+  --color-gold-dim: #8A7128;
+  --color-text: #E8E6DF;
+  --color-text-dim: #8B95A3;
+  --color-text-faint: #4D5664;
+  --color-method-get: rgba(74, 222, 128, 0.15);
+  --color-method-get-border: rgba(74, 222, 128, 0.4);
+  --color-method-post: rgba(212, 175, 55, 0.15);
+  --color-method-post-border: rgba(212, 175, 55, 0.4);
+  --color-method-put: rgba(96, 165, 250, 0.15);
+  --color-method-put-border: rgba(96, 165, 250, 0.4);
+  --color-method-delete: rgba(248, 113, 113, 0.15);
+  --color-method-delete-border: rgba(248, 113, 113, 0.4);
+  --color-error-bg: rgba(127, 29, 29, 0.6);
+  --color-error-border: rgba(248, 113, 113, 0.3);
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", "Fira Code", monospace;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* ── Global base ── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-ink);
+  color: var(--color-text);
+}
+
+/* ── Font loading fallback ── */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700 800;
+  src: local('JetBrains Mono Bold'), local('JetBrains Mono ExtraBold');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 700;
+  src: local('Inter'), local('Inter Variable');
+}
+
+/* ── Grid backdrop ── */
+.blueprint-grid {
+  position: relative;
+}
+.blueprint-grid::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 70%);
+}
+
+/* ── Corner crop marks ── */
+.corner-mark-tl,
+.corner-mark-tr,
+.corner-mark-bl,
+.corner-mark-br {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+}
+.corner-mark-tl {
+  top: 12px;
+  left: 12px;
+  width: 24px;
+  height: 24px;
+  border-top: 2px solid var(--color-gold-dim);
+  border-left: 2px solid var(--color-gold-dim);
+}
+.corner-mark-tr {
+  top: 12px;
+  right: 12px;
+  width: 24px;
+  height: 24px;
+  border-top: 2px solid var(--color-gold-dim);
+  border-right: 2px solid var(--color-gold-dim);
+}
+.corner-mark-bl {
+  bottom: 12px;
+  left: 12px;
+  width: 24px;
+  height: 24px;
+  border-bottom: 2px solid var(--color-gold-dim);
+  border-left: 2px solid var(--color-gold-dim);
+}
+.corner-mark-br {
+  bottom: 12px;
+  right: 12px;
+  width: 24px;
+  height: 24px;
+  border-bottom: 2px solid var(--color-gold-dim);
+  border-right: 2px solid var(--color-gold-dim);
+}
+
+/* ── Card/panel corner bracket (L-shapes at top-left + bottom-right) ── */
+.card-bracket {
+  position: relative;
+}
+.card-bracket::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 16px;
+  height: 16px;
+  border-top: 1px solid var(--color-gold-dim);
+  border-left: 1px solid var(--color-gold-dim);
+  pointer-events: none;
+}
+.card-bracket::after {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 16px;
+  height: 16px;
+  border-bottom: 1px solid var(--color-gold-dim);
+  border-right: 1px solid var(--color-gold-dim);
+  pointer-events: none;
+}
+
+/* ── Drafting sweep animation ── */
+@keyframes drafting-sweep {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 300% center;
+  }
+}
+.drafting-sweep {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-gold) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: drafting-sweep 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .drafting-sweep {
+    animation: none;
+    background: var(--color-gold-dim);
+    opacity: 0.3;
+  }
+}
+
+/* ── Focus ring ── */
+*:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-dim);
+}
+
+/* ── Method badge colors ── */
+.badge-get {
+  background: var(--color-method-get);
+  border: 1px solid var(--color-method-get-border);
+  color: #4ADE80;
+}
+.badge-post {
+  background: var(--color-method-post);
+  border: 1px solid var(--color-method-post-border);
+  color: var(--color-gold);
+}
+.badge-put {
+  background: var(--color-method-put);
+  border: 1px solid var(--color-method-put-border);
+  color: #60A5FA;
+}
+.badge-patch {
+  background: var(--color-method-put);
+  border: 1px solid var(--color-method-put-border);
+  color: #60A5FA;
+}
+.badge-delete {
+  background: var(--color-method-delete);
+  border: 1px solid var(--color-method-delete-border);
+  color: #F87171;
+}
